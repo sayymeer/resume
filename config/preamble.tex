@@ -1,0 +1,99 @@
+% ============================================================
+%  Layout, packages, and custom LaTeX commands
+% ============================================================
+
+\usepackage{latexsym}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{pifont}
+\usepackage{fontawesome}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage[T1]{fontenc}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, urlcolor=black, linkcolor=black,
+            anchorcolor=black, citecolor=black,
+            filecolor=black, menucolor=black]{hyperref}
+
+\geometry{left=0.5cm, top=0.6cm, right=0.5cm, bottom=0.4cm}
+\setlength{\multicolsep}{0.3pt}
+\setcounter{secnumdepth}{0}
+\linespread{1.05}
+
+% Remove default list padding from all itemize/enumerate environments
+\setlist{topsep=0pt, parsep=0pt, partopsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% ---- Section heading: bold uppercase with rule beneath ----
+\titleformat{\section}{
+  \bfseries\raggedright\large
+}{}{0em}{\MakeUppercase}[\vspace{2pt}\titlerule]
+
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+% ---- Custom commands ----
+
+\newcommand{\resumeItem}[2]{
+  \item{\textbf{#1}{: #2 \vspace{-0.3mm}}}
+}
+
+\newcommand{\resumePOR}[3]{
+  \vspace{0.3mm}\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1},\hspace{0.3mm}#2 & \textit{\small{#3}}
+  \end{tabular*}
+  \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{0.3mm}\item
+  \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textit{\footnotesize{#4}} \\
+    \textit{\footnotesize{#3}} & \footnotesize{#2} \\
+  \end{tabular*}
+}
+
+% Entry header: title left, date right — no background fill
+\newcommand{\resumeProject}[2]{
+  \vspace{1.0mm}
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    {#1} & \textit{\small{#2}}
+  \end{tabular*}
+  \vspace{-5mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=3mm, labelsep=-0.3mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*, itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{
+  \vspace{-1.5mm}
+  \begin{justify}
+  \begin{itemize}[leftmargin=4mm, rightmargin=2ex, noitemsep, topsep=0pt,
+                  parsep=0pt, labelsep=1.2mm, itemsep=0mm]
+  \small
+}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\end{justify}\vspace{0mm}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
